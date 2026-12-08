@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://epohqdu1nrns"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wotf"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[node name="CasinoBackground" type="Node2D" unique_id=1174570379]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=737368772]
+
+[node name="Enemy" type="Node2D" parent="." unique_id=528103669]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy" unique_id=2094866154]
+sprite_frames = SubResource("SpriteFrames_8wotf")
+animation = &"Idle"
+
+[node name="Shopkeeper" type="Node2D" parent="." unique_id=1872857907]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shopkeeper" unique_id=1439565898]
+sprite_frames = SubResource("SpriteFrames_8wotf")
+animation = &"Idle"

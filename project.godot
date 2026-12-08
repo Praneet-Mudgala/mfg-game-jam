@@ -14,6 +14,10 @@ config/name="One More Crank"
 run/main_scene="uid://bsqe5seywx1fj"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+GameManager="*uid://6k1m5ww033d4"
+
 [display]
 
 window/size/viewport_width=640

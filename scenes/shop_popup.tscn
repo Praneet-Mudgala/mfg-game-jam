@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://pif6gp1khqhk"]
+
+[node name="ShopPopup" type="Control" unique_id=1564193348]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2147084458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5254902, 0.5254902, 0.5254902, 0.37254903)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1020957960]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=769643905]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=2141749537]
+custom_minimum_size = Vector2(540, 260)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ShopLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2126836543]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "SHOP"
+
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1648515853]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+text = "BACK"

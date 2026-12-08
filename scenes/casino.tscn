@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dd5w3quuwumtw"]
+
+[ext_resource type="PackedScene" uid="uid://epohqdu1nrns" path="res://scenes/casino_background.tscn" id="1_x841i"]
+[ext_resource type="PackedScene" uid="uid://17m7ccotjvhd" path="res://scenes/shop.tscn" id="2_vhbw6"]
+[ext_resource type="PackedScene" uid="uid://hinuhohfijmu" path="res://scenes/roulette_table.tscn" id="3_a0uha"]
+[ext_resource type="PackedScene" uid="uid://h8y8hp10w4hw" path="res://scenes/player.tscn" id="4_wxb3w"]
+[ext_resource type="PackedScene" uid="uid://pif6gp1khqhk" path="res://scenes/shop_popup.tscn" id="5_4s0uq"]
+
+[node name="Casino" type="Node2D" unique_id=1013390733]
+
+[node name="CasinoBackground" parent="." unique_id=1174570379 instance=ExtResource("1_x841i")]
+
+[node name="Shop" parent="." unique_id=332504913 instance=ExtResource("2_vhbw6")]
+
+[node name="RouletteTable" parent="." unique_id=1547707203 instance=ExtResource("3_a0uha")]
+
+[node name="Player" parent="." unique_id=1853753454 instance=ExtResource("4_wxb3w")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=992628121]
+position = Vector2(320, 180)
+
+[node name="CasinoHud" type="CanvasLayer" parent="." unique_id=201181463]
+visible = false
+
+[node name="ShopPopup" parent="CasinoHud" unique_id=1564193348 instance=ExtResource("5_4s0uq")]

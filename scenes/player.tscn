@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://h8y8hp10w4hw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wotf"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"WalkDown",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"WalkLeft",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"WalkRight",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"WalkUp",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwggs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_es88t"]
+size = Vector2(24, 24)
+
+[node name="Player" type="CharacterBody2D" unique_id=1853753454]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1502990269]
+sprite_frames = SubResource("SpriteFrames_8wotf")
+animation = &"WalkDown"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=759212711]
+shape = SubResource("RectangleShape2D_hwggs")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=47261483]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=549741833]
+shape = SubResource("RectangleShape2D_es88t")
