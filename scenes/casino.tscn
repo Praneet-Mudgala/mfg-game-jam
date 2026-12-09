@@ -6,15 +6,42 @@
 [ext_resource type="PackedScene" uid="uid://h8y8hp10w4hw" path="res://scenes/player.tscn" id="4_wxb3w"]
 [ext_resource type="PackedScene" uid="uid://pif6gp1khqhk" path="res://scenes/shop_popup.tscn" id="5_4s0uq"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wotf"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwggs"]
+size = Vector2(16, 360)
+
 [node name="Casino" type="Node2D" unique_id=1013390733]
 
 [node name="CasinoBackground" parent="." unique_id=1174570379 instance=ExtResource("1_x841i")]
 
+[node name="WorldCollision" type="StaticBody2D" parent="." unique_id=1996154551]
+
+[node name="TopWall" type="CollisionShape2D" parent="WorldCollision" unique_id=953118666]
+position = Vector2(320, 8)
+shape = SubResource("RectangleShape2D_8wotf")
+
+[node name="BottomWall" type="CollisionShape2D" parent="WorldCollision" unique_id=987617740]
+position = Vector2(320, 352)
+shape = SubResource("RectangleShape2D_8wotf")
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldCollision" unique_id=1776213151]
+position = Vector2(8, 180)
+shape = SubResource("RectangleShape2D_hwggs")
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldCollision" unique_id=1237789047]
+position = Vector2(632, 180)
+shape = SubResource("RectangleShape2D_hwggs")
+
 [node name="Shop" parent="." unique_id=332504913 instance=ExtResource("2_vhbw6")]
+position = Vector2(593, 242)
 
 [node name="RouletteTable" parent="." unique_id=1547707203 instance=ExtResource("3_a0uha")]
+position = Vector2(353, 64)
 
 [node name="Player" parent="." unique_id=1853753454 instance=ExtResource("4_wxb3w")]
+position = Vector2(300, 82)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=992628121]
 position = Vector2(320, 180)

@@ -23,3 +23,8 @@ animation = &"Idle"
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shopkeeper" unique_id=1439565898]
 sprite_frames = SubResource("SpriteFrames_8wotf")
 animation = &"Idle"
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=95030444]
+position = Vector2(161.99998, 109)
+scale = Vector2(5, 5)
+polygon = PackedVector2Array(12.999999, -1.3999999, 33.999996, 8.4, 13.999999, 15.399999, 13.199999, -0.79999995)
