@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://c17rturl57bej"]
+
+[ext_resource type="Script" uid="uid://doacvcre8f8hi" path="res://scripts/game_ui.gd" id="1_u2dgd"]
+[ext_resource type="Texture2D" uid="uid://dvcouxi7nxv21" path="res://assets/Alive_Life.png" id="2_bt76a"]
+[ext_resource type="Texture2D" uid="uid://va2bhsst25ox" path="res://assets/coin.png" id="3_djwj0"]
+[ext_resource type="Texture2D" uid="uid://havikoc6vi1f" path="res://assets/dial/Dial_1.png" id="4_u2dgd"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=229378995]
+script = ExtResource("1_u2dgd")
+
+[node name="MainUI" type="Control" parent="." unique_id=1346619760]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerLives" type="HBoxContainer" parent="MainUI" unique_id=1667426509]
+custom_minimum_size = Vector2(60, 100)
+custom_maximum_size = Vector2(60, -1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -115.0
+offset_top = 1.0
+offset_right = -55.0
+offset_bottom = 101.0
+grow_horizontal = 0
+scale = Vector2(2, 2)
+
+[node name="Life1" type="TextureRect" parent="MainUI/PlayerLives" unique_id=323129750]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_bt76a")
+
+[node name="Life2" type="TextureRect" parent="MainUI/PlayerLives" unique_id=991906354]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_bt76a")
+
+[node name="Life3" type="TextureRect" parent="MainUI/PlayerLives" unique_id=1216947874]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_bt76a")
+
+[node name="EnemyLives" type="HBoxContainer" parent="MainUI" unique_id=764620478]
+custom_minimum_size = Vector2(60, 100)
+custom_maximum_size = Vector2(60, 100)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2, 2)
+
+[node name="Life1" type="TextureRect" parent="MainUI/EnemyLives" unique_id=1476136802]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_bt76a")
+
+[node name="Life2" type="TextureRect" parent="MainUI/EnemyLives" unique_id=731088581]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_bt76a")
+
+[node name="Life3" type="TextureRect" parent="MainUI/EnemyLives" unique_id=232383974]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_bt76a")
+
+[node name="PlayerMoney" type="HBoxContainer" parent="MainUI" unique_id=1535708001]
+custom_minimum_size = Vector2(200, 100)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 0
+offset_left = 472.0
+offset_top = 5.0
+offset_right = 672.0
+offset_bottom = 105.0
+alignment = 1
+
+[node name="Coin" type="TextureRect" parent="MainUI/PlayerMoney" unique_id=1104497230]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("3_djwj0")
+
+[node name="MoneyLabel" type="Label" parent="MainUI/PlayerMoney" unique_id=1461152307]
+layout_mode = 2
+text = "MONEY"
+
+[node name="EnemyMoney" type="HBoxContainer" parent="MainUI" unique_id=949281806]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 0
+offset_left = -1.0
+offset_top = 4.0
+offset_right = 199.0
+offset_bottom = 104.0
+
+[node name="Coin" type="TextureRect" parent="MainUI/EnemyMoney" unique_id=1077630541]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("3_djwj0")
+
+[node name="MoneyLabel" type="Label" parent="MainUI/EnemyMoney" unique_id=1316801812]
+layout_mode = 2
+text = "MONEY"
+
+[node name="DialDisplay" type="TextureRect" parent="MainUI" unique_id=574268249]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -32.0
+offset_right = 32.0
+offset_bottom = 64.0
+grow_horizontal = 2
+texture = ExtResource("4_u2dgd")
+
+[node name="StatusLabel" type="Label" parent="MainUI" unique_id=786588761]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -115.5
+offset_right = 59.5
+offset_bottom = -92.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAYER'S TURN"
+
+[node name="Buttons" type="HBoxContainer" parent="MainUI" unique_id=1511296920]
+custom_minimum_size = Vector2(550, 50)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -275.0
+offset_top = -60.0
+offset_right = 275.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CrankUpButton" type="Button" parent="MainUI/Buttons" unique_id=2102777737]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "UP"
+
+[node name="ShootButton" type="Button" parent="MainUI/Buttons" unique_id=1830625398]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "SHOOT
+"
+
+[node name="CrankDownButton" type="Button" parent="MainUI/Buttons" unique_id=581070605]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "DOWN
+"

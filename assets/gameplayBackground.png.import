@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0650f166duuh"
-path="res://.godot/imported/gameplayBackground.png-6c301d360b360146683ce5a1292e5923.ctex"
+path="res://.godot/imported/GameplayBackground.png-5fb47eda2f9a33dc156e642dbfe7141e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/gameplayBackground.png"
-dest_files=["res://.godot/imported/gameplayBackground.png-6c301d360b360146683ce5a1292e5923.ctex"]
+source_file="res://assets/GameplayBackground.png"
+dest_files=["res://.godot/imported/GameplayBackground.png-5fb47eda2f9a33dc156e642dbfe7141e.ctex"]
 
 [params]
 

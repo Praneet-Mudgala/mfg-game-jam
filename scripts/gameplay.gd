@@ -1,0 +1,195 @@
+extends Node2D
+
+const STARTING_LIVES = 3
+const NORMAL_REWARD = 1
+
+const EMPTY = 0
+const BULLET = 1
+const CONFETTI = 2
+
+var player_lives = STARTING_LIVES
+var enemy_lives = STARTING_LIVES
+
+var player_money = 0
+var enemy_money = 0
+
+var player_turn = true
+var game_over = false
+var waiting_for_shot = false
+
+@onready var revolver = $Revolver
+@onready var game_ui = $GameUI
+
+
+func _ready():
+	randomize()
+	
+	game_ui.crank_up_pressed.connect(_on_crank_up)
+	game_ui.crank_down_pressed.connect(_on_crank_down)
+	game_ui.shoot_pressed.connect(_on_shoot)
+	
+	game_ui.update_lives(player_lives, enemy_lives)
+	game_ui.update_money(player_money, enemy_money)
+	game_ui.update_dial(revolver.current_dial)
+	game_ui.update_status("YOUR TURN")
+	
+	update_ui()
+
+
+func update_ui():
+	var can_act = player_turn and not game_over and not waiting_for_shot
+	
+	game_ui.set_buttons_enabled(can_act)
+	
+	game_ui.update_lives(player_lives, enemy_lives)
+	game_ui.update_money(player_money, enemy_money)
+	game_ui.update_dial(revolver.current_dial)
+
+
+func _on_crank_up():
+	if not player_turn or game_over or waiting_for_shot:
+		return
+	
+	revolver.crank_up()
+	
+	game_ui.update_status("DIAL CRANKED UP!")
+	
+	update_ui()
+
+
+func _on_crank_down():
+	if not player_turn or game_over or waiting_for_shot:
+		return
+	
+	revolver.crank_down()
+	
+	game_ui.update_status("DIAL CRANKED DOWN!")
+	
+	update_ui()
+
+
+func _on_shoot():
+	if not player_turn or game_over or waiting_for_shot:
+		return
+	
+	shoot()
+
+
+func shoot():
+	waiting_for_shot = true
+	
+	update_ui()
+	
+	var result = revolver.fire()
+	
+	if result == -1:
+		game_ui.update_status("THE REVOLVER IS EMPTY!")
+		
+		waiting_for_shot = false
+		
+		update_ui()
+		
+		return
+	
+	resolve_shot(result, player_turn)
+	
+	update_ui()
+	
+	await get_tree().create_timer(1).timeout
+	
+	waiting_for_shot = false
+	
+	if not game_over:
+		if player_turn:
+			end_player_turn()
+		else:
+			end_enemy_turn()
+
+
+func resolve_shot(result: int, is_player: bool):
+	match result:
+		EMPTY:
+			if is_player:
+				player_money += NORMAL_REWARD
+				game_ui.update_status("BLANK! YOU EARNED $1!")
+			else:
+				enemy_money += NORMAL_REWARD
+				game_ui.update_status("BLANK! ENEMY EARNED $1!")
+		CONFETTI:
+			var reward = NORMAL_REWARD * revolver.multiplier
+			
+			if is_player:
+				player_money += reward
+				game_ui.update_status("CONFETTI! YOU EARNED $" + str(reward) + "!")
+			else: 
+				enemy_money += reward
+				game_ui.update_status("CONFETTI! ENEMY EARNED $" + str(reward) + "!")
+		BULLET:
+			if is_player:
+				player_lives -= 1
+				game_ui.update_status("BANG! YOU LOST A LIFE!")
+			else:
+				enemy_lives -= 1
+				game_ui.update_status("BANG! ENEMY LOST A LIFE!")
+	check_game_over()
+
+
+func end_player_turn():
+	player_turn = false
+	game_ui.update_status("ENEMY'S TURN")
+	update_ui()
+	
+	enemy_turn()
+
+
+func end_enemy_turn():
+	player_turn = true
+	game_ui.update_status("YOUR TURN")
+	update_ui()
+
+
+func enemy_turn():
+	if game_over:
+		return
+	
+	await get_tree().create_timer(1).timeout
+	
+	if game_over:
+		return
+	
+	var cranks = randi_range(0, 3)
+	
+	for i in range(cranks):
+		if randi_range(0, 1) == 0:
+			revolver.crank_up()
+		else:
+			revolver.crank_down()
+		
+		game_ui.update_status("ENEMY CRANKED THE DIAL!")
+		update_ui()
+		
+		await get_tree().create_timer(0.5).timeout
+		
+		if game_over:
+			return
+	
+	game_ui.update_status("ENEMY IS SHOOTING!")
+	update_ui()
+	
+	await get_tree().create_timer(0.5).timeout
+	
+	if game_over:
+		return
+	
+	shoot()
+
+
+func check_game_over():
+	if player_lives <= 0:
+		game_over = true
+		game_ui.update_status("YOU LOST!")
+	elif enemy_lives <= 0:
+		game_over = true
+		game_ui.update_status("YOU WIN!")
+	
+	update_ui()

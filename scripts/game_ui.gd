@@ -1,0 +1,73 @@
+extends CanvasLayer
+
+signal crank_up_pressed
+signal crank_down_pressed
+signal shoot_pressed
+
+@onready var player_lives = $MainUI/PlayerLives
+@onready var enemy_lives = $MainUI/EnemyLives
+
+@onready var player_money_label = $MainUI/PlayerMoney/MoneyLabel
+@onready var enemy_money_label = $MainUI/EnemyMoney/MoneyLabel
+
+@onready var dial_display = $MainUI/DialDisplay
+@onready var status_label = $MainUI/StatusLabel
+
+@onready var crank_up_button = $MainUI/Buttons/CrankUpButton
+@onready var crank_down_button = $MainUI/Buttons/CrankDownButton
+@onready var shoot_button = $MainUI/Buttons/ShootButton
+
+var life_texture: Texture2D
+
+var dial_textures = {
+	1: preload("res://assets/dial/Dial_1.png"),
+	2: preload("res://assets/dial/Dial_2.png"),
+	3: preload("res://assets/dial/Dial_3.png"),
+	4: preload("res://assets/dial/Dial_4.png"),
+	5: preload("res://assets/dial/Dial_5.png"),
+	6: preload("res://assets/dial/Dial_6.png"),
+	7: preload("res://assets/dial/Dial_7.png"),
+	8: preload("res://assets/dial/Dial_8.png"),
+	9: preload("res://assets/dial/Dial_9.png"),
+	10: preload("res://assets/dial/Dial_10.png"),
+	11: preload("res://assets/dial/Dial_11.png")
+}
+
+
+func _ready():
+	life_texture = load("res://assets/Alive_Life.png")
+	
+	crank_up_button.pressed.connect(func(): crank_up_pressed.emit())
+	crank_down_button.pressed.connect(func(): crank_down_pressed.emit())
+	shoot_button.pressed.connect(func(): shoot_pressed.emit())
+
+
+func update_lives(player_count: int, enemy_count: int):
+	update_life_display(player_lives, player_count)
+	update_life_display(enemy_lives, enemy_count)
+
+
+func update_life_display(container: HBoxContainer, count: int):
+	for child in container.get_children():
+		child.texture = life_texture
+		child.visible = container.get_children().find(child) < count
+
+
+func update_money(player_amount: int, enemy_amount: int):
+	player_money_label.text = str(player_amount)
+	enemy_money_label.text = str(enemy_amount)
+
+
+func update_dial(dial_number: int):
+	if dial_textures.has(dial_number):
+		dial_display.texture = dial_textures[dial_number]
+
+
+func update_status(message: String):
+	status_label.text = message
+
+
+func set_buttons_enabled(enabled: bool):
+	crank_up_button.disabled = not enabled
+	crank_down_button.disabled = not enabled
+	shoot_button.disabled = not enabled

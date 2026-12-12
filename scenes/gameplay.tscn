@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://274qasp230kf"]
+
+[ext_resource type="Texture2D" uid="uid://c0650f166duuh" path="res://assets/GameplayBackground.png" id="1_00tan"]
+[ext_resource type="Script" uid="uid://bjw38pm1awo3w" path="res://scripts/gameplay.gd" id="1_ct7aa"]
+[ext_resource type="Script" uid="uid://d4gapyd8craej" path="res://scripts/revolver.gd" id="2_l1v76"]
+[ext_resource type="PackedScene" uid="uid://c17rturl57bej" path="res://scenes/game_ui.tscn" id="3_l1v76"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o5qli"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"Damage",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"Shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0wfyh"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"Damage",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"Shoot",
+"speed": 5.0
+}]
+
+[node name="Gameplay" type="Node2D" unique_id=1496159078]
+script = ExtResource("1_ct7aa")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1473558807]
+position = Vector2(320, 180)
+texture = ExtResource("1_00tan")
+
+[node name="Enemy" type="Node2D" parent="." unique_id=882511888]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy" unique_id=837296910]
+sprite_frames = SubResource("SpriteFrames_o5qli")
+animation = &"Idle"
+
+[node name="Revolver" type="Node2D" parent="." unique_id=2069090086]
+script = ExtResource("2_l1v76")
+
+[node name="Sprite2D" type="Sprite2D" parent="Revolver" unique_id=674344406]
+
+[node name="Player" type="Node2D" parent="." unique_id=902495391]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=361738269]
+sprite_frames = SubResource("SpriteFrames_0wfyh")
+animation = &"Damage"
+
+[node name="GameUI" parent="." unique_id=229378995 instance=ExtResource("3_l1v76")]
