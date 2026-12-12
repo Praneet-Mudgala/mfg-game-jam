@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dd5w3quuwumtw"]
 
+[ext_resource type="Script" uid="uid://dynvntlfb773y" path="res://scripts/casino.gd" id="1_vhbw6"]
 [ext_resource type="Texture2D" uid="uid://qamnkr7ykg31" path="res://assets/casinoBackground.png" id="1_x841i"]
 [ext_resource type="PackedScene" uid="uid://17m7ccotjvhd" path="res://scenes/shop.tscn" id="2_vhbw6"]
 [ext_resource type="PackedScene" uid="uid://hinuhohfijmu" path="res://scenes/roulette_table.tscn" id="3_a0uha"]
@@ -12,7 +13,14 @@ size = Vector2(640, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwggs"]
 size = Vector2(16, 360)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_es88t"]
+size = Vector2(130, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1go3"]
+size = Vector2(80, 270)
+
 [node name="Casino" type="Node2D" unique_id=1013390733]
+script = ExtResource("1_vhbw6")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=198700354]
 position = Vector2(320, 180)
@@ -36,6 +44,14 @@ shape = SubResource("RectangleShape2D_hwggs")
 position = Vector2(632, 180)
 shape = SubResource("RectangleShape2D_hwggs")
 
+[node name="TableCollision" type="CollisionShape2D" parent="WorldCollision" unique_id=1237781624]
+position = Vector2(320, 180)
+shape = SubResource("RectangleShape2D_es88t")
+
+[node name="ShopCollision" type="CollisionShape2D" parent="WorldCollision" unique_id=1687953302]
+position = Vector2(586, 230)
+shape = SubResource("RectangleShape2D_f1go3")
+
 [node name="Shop" parent="." unique_id=332504913 instance=ExtResource("2_vhbw6")]
 position = Vector2(596, 225)
 
@@ -49,6 +65,7 @@ position = Vector2(325, 314)
 position = Vector2(320, 180)
 
 [node name="CasinoHud" type="CanvasLayer" parent="." unique_id=201181463]
-visible = false
 
 [node name="ShopPopup" parent="CasinoHud" unique_id=1564193348 instance=ExtResource("5_4s0uq")]
+
+[editable path="CasinoHud/ShopPopup"]

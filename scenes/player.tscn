@@ -122,7 +122,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wotf"]
-size = Vector2(40, 50)
+size = Vector2(30, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwggs"]
+size = Vector2(50, 65)
 
 [node name="Player" type="CharacterBody2D" unique_id=1439828795]
 script = ExtResource("1_3vyb7")
@@ -133,3 +136,9 @@ animation = &"IdleUp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=403815400]
 shape = SubResource("RectangleShape2D_8wotf")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1633847675]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1703658009]
+shape = SubResource("RectangleShape2D_hwggs")

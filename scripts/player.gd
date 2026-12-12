@@ -7,6 +7,15 @@ extends CharacterBody2D
 var can_move: bool = true
 var facing_direction = "Down"
 
+var nearby_interactable = null
+@onready var interaction_area = $InteractionArea
+
+
+func _ready():
+	interaction_area.area_entered.connect(_on_area_entered)
+	interaction_area.area_exited.connect(_on_area_exited)
+
+
 func _physics_process(_delta: float):
 	if not can_move:
 		velocity = Vector2.ZERO
@@ -38,3 +47,19 @@ func _physics_process(_delta: float):
 	velocity = direction * speed
 	
 	move_and_slide()
+
+
+func _process(_delta):
+	if Input.is_action_just_pressed("interact"):
+		if nearby_interactable != null:
+			nearby_interactable.interact()
+
+
+func _on_area_entered(area):
+	if area.has_method("interact"):
+		nearby_interactable = area
+
+
+func _on_area_exited(area):
+	if nearby_interactable == area:
+		nearby_interactable = null

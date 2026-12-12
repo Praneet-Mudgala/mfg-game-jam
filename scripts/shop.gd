@@ -6,3 +6,7 @@ signal shop_requested
 
 func _ready():
 	sprite.play("Idle")
+
+
+func interact():
+	shop_requested.emit()
