@@ -86,6 +86,7 @@ func load_dial(level: int):
 func fire():
 	if shots_remaining <= 0:
 		print("Gun is empty!")
+		load_dial(current_dial)
 		return -1
 	
 	var result = chambers.pop_front()
@@ -93,7 +94,8 @@ func fire():
 	
 	print("Shot fired!")
 	print("Result: ", Chamber.keys()[result])
-	print("Shots remaining: ", shots_remaining)
+	
+	load_dial(current_dial)
 	
 	return result
 

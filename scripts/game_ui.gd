@@ -17,6 +17,21 @@ signal shoot_pressed
 @onready var crank_down_button = $MainUI/Buttons/CrankDownButton
 @onready var shoot_button = $MainUI/Buttons/ShootButton
 
+@onready var chamber_slots = [
+	$MainUI/GunDisplay/Chamber1,
+	$MainUI/GunDisplay/Chamber2,
+	$MainUI/GunDisplay/Chamber3,
+	$MainUI/GunDisplay/Chamber4,
+	$MainUI/GunDisplay/Chamber5,
+	$MainUI/GunDisplay/Chamber6,
+	$MainUI/GunDisplay/Chamber7,
+	$MainUI/GunDisplay/Chamber8
+]
+
+@export var empty_texture: Texture2D
+@export var bullet_texture: Texture2D
+@export var confetti_texture: Texture2D
+
 var life_texture: Texture2D
 
 var dial_textures = {
@@ -35,8 +50,10 @@ var dial_textures = {
 
 
 func _ready():
-	life_texture = load("res://assets/Alive_Life.png")
+	print("game ui readt")
 	
+	life_texture = load("res://assets/Alive_Life.png")
+
 	crank_up_button.pressed.connect(func(): crank_up_pressed.emit())
 	crank_down_button.pressed.connect(func(): crank_down_pressed.emit())
 	shoot_button.pressed.connect(func(): shoot_pressed.emit())
@@ -71,3 +88,20 @@ func set_buttons_enabled(enabled: bool):
 	crank_up_button.disabled = not enabled
 	crank_down_button.disabled = not enabled
 	shoot_button.disabled = not enabled
+
+
+func update_chambers(chambers: Array):
+	for i in range(chamber_slots.size()):
+		var slot = chamber_slots[i]
+		
+		if i >= chambers.size():
+			slot.texture = null
+			continue
+		
+		match chambers[i]:
+			0:
+				slot.texture = empty_texture
+			1:
+				slot.texture = bullet_texture
+			2:
+				slot.texture = confetti_texture

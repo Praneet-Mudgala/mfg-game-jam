@@ -44,6 +44,7 @@ func update_ui():
 	game_ui.update_lives(player_lives, enemy_lives)
 	game_ui.update_money(player_money, enemy_money)
 	game_ui.update_dial(revolver.current_dial)
+	game_ui.update_chambers(revolver.chambers)
 
 
 func _on_crank_up():

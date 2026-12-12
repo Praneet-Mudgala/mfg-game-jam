@@ -2,11 +2,18 @@
 
 [ext_resource type="Script" uid="uid://doacvcre8f8hi" path="res://scripts/game_ui.gd" id="1_u2dgd"]
 [ext_resource type="Texture2D" uid="uid://dvcouxi7nxv21" path="res://assets/Alive_Life.png" id="2_bt76a"]
+[ext_resource type="Texture2D" uid="uid://clp0kuad4vlbr" path="res://assets/Green-Bullet-UI.png" id="2_o3bws"]
+[ext_resource type="Texture2D" uid="uid://dqlrd3um44cxp" path="res://assets/Red-Bullet-UI.png" id="3_3huio"]
 [ext_resource type="Texture2D" uid="uid://va2bhsst25ox" path="res://assets/coin.png" id="3_djwj0"]
+[ext_resource type="Texture2D" uid="uid://bt07qk7sxw30a" path="res://assets/Golden_Bullet.png" id="4_sjwyb"]
 [ext_resource type="Texture2D" uid="uid://havikoc6vi1f" path="res://assets/dial/Dial_1.png" id="4_u2dgd"]
+[ext_resource type="Texture2D" uid="uid://crr078oclup0c" path="res://assets/8-Chamber Gun UI.png" id="8_5kh4o"]
 
 [node name="GameUI" type="CanvasLayer" unique_id=229378995]
 script = ExtResource("1_u2dgd")
+empty_texture = ExtResource("2_o3bws")
+bullet_texture = ExtResource("3_3huio")
+confetti_texture = ExtResource("4_sjwyb")
 
 [node name="MainUI" type="Control" parent="." unique_id=1346619760]
 layout_mode = 3
@@ -181,3 +188,116 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "DOWN
 "
+
+[node name="GunDisplay" type="Control" parent="MainUI" unique_id=824579674]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GunBase" type="TextureRect" parent="MainUI/GunDisplay" unique_id=1862381461]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -85.0
+offset_right = 48.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_5kh4o")
+
+[node name="Chamber1" type="TextureRect" parent="MainUI/GunDisplay" unique_id=302706256]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 99.0
+offset_right = 350.0
+offset_bottom = 139.0
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5
+
+[node name="Chamber2" type="TextureRect" parent="MainUI/GunDisplay" unique_id=1022933868]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 110.0
+offset_right = 373.0
+offset_bottom = 150.0
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5
+
+[node name="Chamber3" type="TextureRect" parent="MainUI/GunDisplay" unique_id=702320863]
+layout_mode = 0
+offset_left = 342.0
+offset_top = 132.0
+offset_right = 382.0
+offset_bottom = 172.0
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5
+
+[node name="Chamber4" type="TextureRect" parent="MainUI/GunDisplay" unique_id=1994919627]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 154.0
+offset_right = 375.0
+offset_bottom = 194.0
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5
+
+[node name="Chamber5" type="TextureRect" parent="MainUI/GunDisplay" unique_id=1685630183]
+layout_mode = 0
+offset_left = 309.99997
+offset_top = 166.0
+offset_right = 349.99997
+offset_bottom = 206.0
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5
+
+[node name="Chamber6" type="TextureRect" parent="MainUI/GunDisplay" unique_id=1124508088]
+layout_mode = 0
+offset_left = 285.99997
+offset_top = 154.00002
+offset_right = 325.99997
+offset_bottom = 194.00002
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5
+
+[node name="Chamber7" type="TextureRect" parent="MainUI/GunDisplay" unique_id=56264400]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 133.00002
+offset_right = 316.0
+offset_bottom = 173.00002
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5
+
+[node name="Chamber8" type="TextureRect" parent="MainUI/GunDisplay" unique_id=879677775]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 110.99999
+offset_right = 328.0
+offset_bottom = 151.0
+scale = Vector2(0.55, 0.55)
+mouse_filter = 2
+texture = ExtResource("2_o3bws")
+stretch_mode = 5

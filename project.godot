@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="One More Crank"
-run/main_scene="uid://dd5w3quuwumtw"
+run/main_scene="uid://274qasp230kf"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
