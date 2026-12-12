@@ -1,54 +1,50 @@
 [gd_scene format=3 uid="uid://pif6gp1khqhk"]
 
+[ext_resource type="Texture2D" uid="uid://drjq5mjs0av58" path="res://assets/Shop_UI.png" id="1_bdktv"]
+
 [node name="ShopPopup" type="Control" unique_id=1564193348]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2147084458]
+[node name="ShopPanel" type="TextureRect" parent="." unique_id=1989133268]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = 40.0
-offset_right = -40.0
-offset_bottom = -40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -160.0
+offset_right = 350.0
+offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.5254902, 0.5254902, 0.5254902, 0.37254903)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_bdktv")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1020957960]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 50.0
-offset_top = 50.0
-offset_right = -50.0
-offset_bottom = -50.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=769643905]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=2141749537]
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopPanel" unique_id=2141749537]
 custom_minimum_size = Vector2(540, 260)
-layout_mode = 2
+layout_mode = 0
+offset_left = 22.222221
+offset_top = 33.333336
+offset_right = 562.2222
+offset_bottom = 293.33334
 theme_override_constants/separation = 20
 
-[node name="ShopLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=2126836543]
+[node name="ShopLabel" type="Label" parent="ShopPanel/VBoxContainer" unique_id=2126836543]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 30
 text = "SHOP"
 
-[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1648515853]
+[node name="BackButton" type="Button" parent="ShopPanel/VBoxContainer" unique_id=1648515853]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10

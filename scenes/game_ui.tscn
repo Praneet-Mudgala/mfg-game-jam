@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dqlrd3um44cxp" path="res://assets/Red-Bullet-UI.png" id="3_3huio"]
 [ext_resource type="Texture2D" uid="uid://va2bhsst25ox" path="res://assets/coin.png" id="3_djwj0"]
 [ext_resource type="Texture2D" uid="uid://bt07qk7sxw30a" path="res://assets/Golden_Bullet.png" id="4_sjwyb"]
-[ext_resource type="Texture2D" uid="uid://havikoc6vi1f" path="res://assets/dial/Dial_1.png" id="4_u2dgd"]
+[ext_resource type="Texture2D" uid="uid://daas5ue1atxvb" path="res://assets/dial/Dial_1.png" id="4_u2dgd"]
 [ext_resource type="Texture2D" uid="uid://crr078oclup0c" path="res://assets/8-Chamber Gun UI.png" id="8_5kh4o"]
 
 [node name="GameUI" type="CanvasLayer" unique_id=229378995]
@@ -154,6 +154,7 @@ offset_bottom = -92.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "PLAYER'S TURN"
+horizontal_alignment = 1
 
 [node name="Buttons" type="HBoxContainer" parent="MainUI" unique_id=1511296920]
 custom_minimum_size = Vector2(550, 50)
