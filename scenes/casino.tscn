@@ -66,6 +66,21 @@ position = Vector2(320, 180)
 
 [node name="CasinoHud" type="CanvasLayer" parent="." unique_id=201181463]
 
+[node name="MoneyLabel" type="Label" parent="CasinoHud" unique_id=1358679615]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 28.0
+text = "MONEY"
+
+[node name="QuotaLabel" type="Label" parent="CasinoHud" unique_id=223037150]
+offset_left = 5.0
+offset_top = 25.0
+offset_right = 62.0
+offset_bottom = 48.0
+text = "QUOTA"
+
 [node name="ShopPopup" parent="CasinoHud" unique_id=1564193348 instance=ExtResource("5_4s0uq")]
+visible = false
 
 [editable path="CasinoHud/ShopPopup"]

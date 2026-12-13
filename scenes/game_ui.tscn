@@ -156,6 +156,21 @@ grow_vertical = 2
 text = "PLAYER'S TURN"
 horizontal_alignment = 1
 
+[node name="QuotaLabel" type="Label" parent="MainUI" unique_id=1585905220]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -46.5
+offset_top = -87.0
+offset_right = 46.5
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "QUOTA: $15"
+
 [node name="Buttons" type="HBoxContainer" parent="MainUI" unique_id=1511296920]
 custom_minimum_size = Vector2(550, 50)
 layout_mode = 1
@@ -195,6 +210,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 30.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -302,3 +319,19 @@ scale = Vector2(0.55, 0.55)
 mouse_filter = 2
 texture = ExtResource("2_o3bws")
 stretch_mode = 5
+
+[node name="ReturnButton" type="Button" parent="MainUI" unique_id=929951797]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.5
+offset_top = 60.0
+offset_right = 80.5
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RETURN TO CASINO"

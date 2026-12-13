@@ -12,6 +12,7 @@ signal shoot_pressed
 
 @onready var dial_display = $MainUI/DialDisplay
 @onready var status_label = $MainUI/StatusLabel
+@onready var quota_label = $MainUI/QuotaLabel
 
 @onready var crank_up_button = $MainUI/Buttons/CrankUpButton
 @onready var crank_down_button = $MainUI/Buttons/CrankDownButton
@@ -50,8 +51,6 @@ var dial_textures = {
 
 
 func _ready():
-	print("game ui readt")
-	
 	life_texture = load("res://assets/Alive_Life.png")
 
 	crank_up_button.pressed.connect(func(): crank_up_pressed.emit())
@@ -105,3 +104,7 @@ func update_chambers(chambers: Array):
 				slot.texture = bullet_texture
 			2:
 				slot.texture = confetti_texture
+
+
+func update_quota(amount: int):
+	quota_label.text = "Quota: $" + str(amount)

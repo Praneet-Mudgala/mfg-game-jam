@@ -5,6 +5,8 @@ extends Node2D
 @onready var shop_popup = $CasinoHud/ShopPopup
 @onready var back_button = $CasinoHud/ShopPopup/ShopPanel/VBoxContainer/BackButton
 @onready var roulette_table = $RouletteTable
+@onready var money_label = $CasinoHud/MoneyLabel
+@onready var quota_label = $CasinoHud/QuotaLabel
 
 
 func _ready():
@@ -15,6 +17,8 @@ func _ready():
 	player.can_move = true
 	
 	roulette_table.game_requested.connect(enter_game)
+	
+	update_money_display()
 
 
 func open_shop():
@@ -29,3 +33,8 @@ func close_shop():
 
 func enter_game():
 	get_tree().change_scene_to_file("res://scenes/gameplay.tscn")
+
+
+func update_money_display():
+	money_label.text = "$" + str(GameManager.money)
+	quota_label.text = "QUOTA: $" + str(GameManager.money_quota)
