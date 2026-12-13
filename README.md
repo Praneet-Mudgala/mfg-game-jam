@@ -34,8 +34,6 @@ Sounds -
 <br>
 Background Music - https://pixabay.com/music/old-school-hip-hop-casino-572803/
 <br>
-Gun Cocking Sound - https://pixabay.com/sound-effects/film-special-effects-gun-cocking-sound-270163/
-<br>
 Gun Shooting Sound - https://pixabay.com/sound-effects/film-special-effects-realistic-gun-fire-100696/
 ## Looking at the source code
 If you want to look at the source code or edit it:
