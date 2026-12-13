@@ -29,23 +29,58 @@ scale = Vector2(0.9, 0.9)
 texture = ExtResource("1_bdktv")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ShopPanel" unique_id=2141749537]
-custom_minimum_size = Vector2(540, 260)
-layout_mode = 0
-offset_left = 22.222221
-offset_top = 33.333336
-offset_right = 562.2222
-offset_bottom = 293.33334
-theme_override_constants/separation = 20
+custom_minimum_size = Vector2(500, 260)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
 
 [node name="ShopLabel" type="Label" parent="ShopPanel/VBoxContainer" unique_id=2126836543]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 48
 text = "SHOP"
 
-[node name="BackButton" type="Button" parent="ShopPanel/VBoxContainer" unique_id=1648515853]
+[node name="MoneyLabel" type="Label" parent="ShopPanel/VBoxContainer" unique_id=1934631336]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "MONEY"
+horizontal_alignment = 1
+
+[node name="ExtraLifeButton" type="Button" parent="ShopPanel/VBoxContainer" unique_id=1660818784]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
+theme_override_font_sizes/font_size = 25
+text = "$25 Extra Life (1)"
+
+[node name="Label" type="Label" parent="ShopPanel/VBoxContainer" unique_id=696870352]
+layout_mode = 2
+text = "Adds an extra life!"
+horizontal_alignment = 1
+
+[node name="ExtraConfettiCashButton" type="Button" parent="ShopPanel/VBoxContainer" unique_id=1007431959]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 25
+text = "$30 Extra Confetti Cash (1)"
+
+[node name="Label2" type="Label" parent="ShopPanel/VBoxContainer" unique_id=623584054]
+layout_mode = 2
+text = "Adds +$3 to a confetti!"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="ShopPanel/VBoxContainer" unique_id=1648515853]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 32
 text = "BACK"

@@ -25,6 +25,9 @@ var waiting_for_shot = false
 func _ready():
 	randomize()
 	
+	GameManager.match_money = 0
+	enemy_money = 0
+	
 	return_button.hide()
 	return_button.pressed.connect(return_to_casino)
 	
@@ -33,9 +36,11 @@ func _ready():
 	game_ui.shoot_pressed.connect(_on_shoot)
 	
 	game_ui.update_lives(player_lives, enemy_lives)
-	game_ui.update_money(GameManager.money, enemy_money)
+	game_ui.update_money(GameManager.match_money, enemy_money)
 	game_ui.update_dial(revolver.current_dial)
 	game_ui.update_status("YOUR TURN")
+	
+	player_lives = STARTING_LIVES + 1 if GameManager.extra_life_owned else STARTING_LIVES
 	
 	update_ui()
 
@@ -46,7 +51,7 @@ func update_ui():
 	game_ui.set_buttons_enabled(can_act)
 	
 	game_ui.update_lives(player_lives, enemy_lives)
-	game_ui.update_money(GameManager.money, enemy_money)
+	game_ui.update_money(GameManager.match_money, enemy_money)
 	game_ui.update_quota(GameManager.money_quota)
 	game_ui.update_dial(revolver.current_dial)
 	game_ui.update_chambers(revolver.chambers)
@@ -116,7 +121,7 @@ func resolve_shot(result: int, is_player: bool):
 	match result:
 		EMPTY:
 			if is_player:
-				GameManager.money += NORMAL_REWARD
+				GameManager.match_money += NORMAL_REWARD
 				game_ui.update_status("BLANK! YOU EARNED $1!")
 			else:
 				enemy_money += NORMAL_REWARD
@@ -124,8 +129,11 @@ func resolve_shot(result: int, is_player: bool):
 		CONFETTI:
 			var reward = NORMAL_REWARD * revolver.multiplier
 			
+			if is_player and GameManager.extra_confetti_cash_owned:
+				reward += 3
+			
 			if is_player:
-				GameManager.money += reward
+				GameManager.match_money += reward
 				game_ui.update_status("CONFETTI! YOU EARNED $" + str(reward) + "!")
 			else: 
 				enemy_money += reward
@@ -192,23 +200,16 @@ func enemy_turn():
 
 func check_game_over():
 	if player_lives <= 0:
-		game_over = true
-		game_ui.update_status("YOU LOST!")
-		game_ui.set_buttons_enabled(false)
-		
-		await get_tree().create_timer(1).timeout
 		lose_game()
+		
 	
 	elif enemy_money >= GameManager.money_quota:
-		game_over = true
-		game_ui.update_status("ENEMY REACHED THE QUOTA! YOU LOST!")
-		game_ui.set_buttons_enabled(false)
-		
-		await get_tree().create_timer(1).timeout
 		lose_game()
+		
 	
 	elif enemy_lives <= 0:
 		win_game("YOU SURVIVED!")
+		
 	
 	elif GameManager.money >= GameManager.money_quota:
 		win_game("QUOTA REACHED!")
@@ -225,9 +226,14 @@ func win_game(message: String):
 		return
 	
 	game_over = true
+	
+	GameManager.money += GameManager.match_money
+	GameManager.match_money = 0
+	
 	game_ui.update_status(message)
 	game_ui.set_buttons_enabled(false)
 	return_button.show()
+	
 	GameManager.win_match()
 
 
@@ -236,4 +242,8 @@ func lose_game():
 		return
 	
 	game_over = true
+	game_ui.set_buttons_enabled(false)
+	
+	await get_tree().create_timer(1).timeout
+	
 	get_tree().change_scene_to_file("res://scenes/death_screen.tscn")
