@@ -9,9 +9,13 @@ multiplier. When you win, take your money to the shop to buy some upgrades or ke
 
 ## Controls
 WASD or Arrow Keys - moving in the casino
+<br>
 E - interact in the casino
+<br>
 Crank up button - cranks up the dial in a round
+<br>
 crank down button - cranks down the dial in a round
+<br>
 Shoot button - fires the gun in a round
 
 ### Play in this link if the Itch page is broken: https://praneet-mudgala.github.io/mfg-game-jam/
