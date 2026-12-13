@@ -5,6 +5,8 @@ extends Control
 
 func _ready():
 	return_button.pressed.connect(return_to_menu)
+	$player.play("default")
+	$enemy.play("default")
 
 
 func return_to_menu():

@@ -1,6 +1,71 @@
 [gd_scene format=3 uid="uid://bgnsstdkcspn7"]
 
 [ext_resource type="Script" uid="uid://pke4bq6sy7t8" path="res://scripts/death_screen.gd" id="1_uyutr"]
+[ext_resource type="Texture2D" uid="uid://djhuwo1w8saqs" path="res://assets/table.png" id="2_hqceo"]
+[ext_resource type="Texture2D" uid="uid://dgd2wp3rgtxwr" path="res://assets/Player/playerSitDie1.png" id="3_enw0n"]
+[ext_resource type="Texture2D" uid="uid://cunca5d14678t" path="res://assets/Player/playerSitDie2.png" id="4_6koal"]
+[ext_resource type="Texture2D" uid="uid://cobppdu7l0dtm" path="res://assets/Player/playerSitDie3.png" id="5_7lomy"]
+[ext_resource type="Texture2D" uid="uid://dy3l2txu8u550" path="res://assets/Player/playerSitDie4.png" id="6_ogo5k"]
+[ext_resource type="Texture2D" uid="uid://b6mbo0j5jlaw" path="res://assets/Player/playerSitDie5.png" id="7_gn5uh"]
+[ext_resource type="Texture2D" uid="uid://dyh3lyrjvufwp" path="res://assets/Enemy/enemyIdle1.png" id="8_j0que"]
+[ext_resource type="Texture2D" uid="uid://2lp3roq20rkx" path="res://assets/Enemy/enemyIdle2.png" id="9_0jcas"]
+[ext_resource type="Texture2D" uid="uid://c6djkiq7hoq80" path="res://assets/Enemy/enemyIdle4.png" id="10_e2qdh"]
+[ext_resource type="Texture2D" uid="uid://bpsqkgfbg7vu0" path="res://assets/Enemy/enemyIdle3.png" id="11_0rjdl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wotf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_enw0n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6koal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7lomy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ogo5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gn5uh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ogo5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7lomy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6koal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_enw0n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hwggs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_j0que")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_0jcas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_e2qdh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0rjdl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="DeathScreen" type="Control" unique_id=679051623]
 layout_mode = 3
@@ -22,11 +87,13 @@ color = Color(0.32391393, 0.59465855, 0.34153536, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1775446084]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -145.0
+offset_right = 145.0
+offset_bottom = 140.0
 grow_horizontal = 2
-grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=818832801]
 layout_mode = 2
@@ -41,3 +108,24 @@ text = "YOU LOST!"
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "RETURN TO MENU"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1910111773]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 200.0
+offset_right = 318.0
+offset_bottom = 264.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_hqceo")
+
+[node name="player" type="AnimatedSprite2D" parent="." unique_id=1947572224]
+position = Vector2(505, 200)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_8wotf")
+frame_progress = 0.5476579
+
+[node name="enemy" type="AnimatedSprite2D" parent="." unique_id=982798712]
+position = Vector2(130, 210)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_hwggs")
+frame_progress = 0.81665045
