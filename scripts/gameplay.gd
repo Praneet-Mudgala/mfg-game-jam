@@ -195,11 +195,17 @@ func check_game_over():
 		game_over = true
 		game_ui.update_status("YOU LOST!")
 		game_ui.set_buttons_enabled(false)
+		
+		await get_tree().create_timer(1).timeout
+		lose_game()
 	
 	elif enemy_money >= GameManager.money_quota:
 		game_over = true
 		game_ui.update_status("ENEMY REACHED THE QUOTA! YOU LOST!")
 		game_ui.set_buttons_enabled(false)
+		
+		await get_tree().create_timer(1).timeout
+		lose_game()
 	
 	elif enemy_lives <= 0:
 		win_game("YOU SURVIVED!")
@@ -223,3 +229,11 @@ func win_game(message: String):
 	game_ui.set_buttons_enabled(false)
 	return_button.show()
 	GameManager.win_match()
+
+
+func lose_game():
+	if game_over:
+		return
+	
+	game_over = true
+	get_tree().change_scene_to_file("res://scenes/death_screen.tscn")

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://civq8m5s1l6m4"]
+
+[ext_resource type="Script" uid="uid://dw5ypuv6tw0cg" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=656683870]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1092214592]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32391393, 0.59465855, 0.34153536, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2071477694]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1135694179]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1094076813]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "ONE MORE CRANK!"
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1609349774]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PLAY"

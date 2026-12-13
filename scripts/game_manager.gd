@@ -23,3 +23,12 @@ func win_match():
 
 func lose_match():
 	print("Game over!") # add death screen later
+
+func reset_run():
+	money = 0
+	player_lives = 3
+	enemy_lives = 3
+	current_round = 1
+	money_quota = 15
+	upgrades.clear()
+	current_enemy = "Gambler"
