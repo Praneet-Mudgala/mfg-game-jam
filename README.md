@@ -17,6 +17,8 @@ Shoot button - fires the gun in a round
 ### Play in this link if the Itch page is broken: https://praneet-mudgala.github.io/mfg-game-jam/
 
 ## Credits
+Team Members -
+<br>
 Praneet Mudgala - 100% of coding in Godot 4.7.2
 <br>
 Devansh Patel - 50% of the art
