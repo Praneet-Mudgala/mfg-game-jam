@@ -3,42 +3,170 @@
 [ext_resource type="Texture2D" uid="uid://c0650f166duuh" path="res://assets/GameplayBackground.png" id="1_00tan"]
 [ext_resource type="Script" uid="uid://bjw38pm1awo3w" path="res://scripts/gameplay.gd" id="1_ct7aa"]
 [ext_resource type="Script" uid="uid://d4gapyd8craej" path="res://scripts/revolver.gd" id="2_l1v76"]
+[ext_resource type="Texture2D" uid="uid://dgd2wp3rgtxwr" path="res://assets/Player/playerSitDie1.png" id="3_3v6uj"]
 [ext_resource type="PackedScene" uid="uid://c17rturl57bej" path="res://scenes/game_ui.tscn" id="3_l1v76"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_o5qli"]
-animations = [{
-"frames": [],
-"loop": 0,
-"name": &"Damage",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"Idle",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 0,
-"name": &"Shoot",
-"speed": 5.0
-}]
+[ext_resource type="Texture2D" uid="uid://cunca5d14678t" path="res://assets/Player/playerSitDie2.png" id="4_rqnht"]
+[ext_resource type="Texture2D" uid="uid://cobppdu7l0dtm" path="res://assets/Player/playerSitDie3.png" id="5_srvxn"]
+[ext_resource type="Texture2D" uid="uid://dy3l2txu8u550" path="res://assets/Player/playerSitDie4.png" id="6_sqtar"]
+[ext_resource type="Texture2D" uid="uid://b6mbo0j5jlaw" path="res://assets/Player/playerSitDie5.png" id="7_67d6o"]
+[ext_resource type="Texture2D" uid="uid://b40g24fdn0umm" path="res://assets/Player/playerSit1.png" id="8_5vu4g"]
+[ext_resource type="Texture2D" uid="uid://ctn0ssvg2uur4" path="res://assets/Player/playerSit2.png" id="9_s6y8e"]
+[ext_resource type="Texture2D" uid="uid://d2tklis1umx0a" path="res://assets/Player/playerSit3.png" id="10_s1tv7"]
+[ext_resource type="Texture2D" uid="uid://bge0fsrhqojvd" path="res://assets/Player/playerSit4.png" id="11_37dvx"]
+[ext_resource type="Texture2D" uid="uid://codb6fawmgqxj" path="res://assets/Player/playerSitShoot1.png" id="12_p5dy6"]
+[ext_resource type="Texture2D" uid="uid://ckafl7gxcmp8j" path="res://assets/Player/playerSitShoot2.png" id="13_o7tkd"]
+[ext_resource type="Texture2D" uid="uid://bsfx7kv2k3a4h" path="res://assets/Player/playerSitShoot3.png" id="14_81iov"]
+[ext_resource type="Texture2D" uid="uid://dlmrgljfxqqxh" path="res://assets/Player/playerSitShoot4.png" id="15_slt2r"]
+[ext_resource type="Texture2D" uid="uid://cb45xwr4fh8m6" path="res://assets/Enemy/enemySitDie1.png" id="16_yjd84"]
+[ext_resource type="Texture2D" uid="uid://clq4a30ler72w" path="res://assets/Enemy/enemySitDie2.png" id="17_wexui"]
+[ext_resource type="Texture2D" uid="uid://bkfm44m0y18nb" path="res://assets/Enemy/enemySitDie3.png" id="18_ww381"]
+[ext_resource type="Texture2D" uid="uid://c1h0eae8uy5rv" path="res://assets/Enemy/enemySitDie4.png" id="19_7qo25"]
+[ext_resource type="Texture2D" uid="uid://bm1yjptuvgp5x" path="res://assets/Enemy/enemySitDie5.png" id="20_rynmh"]
+[ext_resource type="Texture2D" uid="uid://c1wapr7awic8q" path="res://assets/Enemy/enemySit1.png" id="21_fykia"]
+[ext_resource type="Texture2D" uid="uid://cvmaduyyepxk1" path="res://assets/Enemy/enemySit2.png" id="22_7yuvj"]
+[ext_resource type="Texture2D" uid="uid://c5vpvmbyefwmf" path="res://assets/Enemy/enemySit4.png" id="23_h2nsf"]
+[ext_resource type="Texture2D" uid="uid://b4uhq1meiam4b" path="res://assets/Enemy/enemySit3.png" id="24_urfw8"]
+[ext_resource type="Texture2D" uid="uid://da7yvxrdqnxg7" path="res://assets/Enemy/enemySitShoot1.png" id="25_mgl3x"]
+[ext_resource type="Texture2D" uid="uid://cme08memmrjw1" path="res://assets/Enemy/enemySitShoot2.png" id="26_npgxv"]
+[ext_resource type="Texture2D" uid="uid://c0wcq6bp81vy1" path="res://assets/Enemy/enemySitShoot3.png" id="27_w6xft"]
+[ext_resource type="Texture2D" uid="uid://b5r523fw3f1ly" path="res://assets/Enemy/enemySitShoot4.png" id="28_lx1vx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_0wfyh"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3v6uj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rqnht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_srvxn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sqtar")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_67d6o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sqtar")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_srvxn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rqnht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3v6uj")
+}],
 "loop": 0,
 "name": &"Damage",
-"speed": 5.0
+"speed": 20.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_5vu4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_s6y8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_s1tv7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_37dvx")
+}],
 "loop": 1,
 "name": &"Idle",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_p5dy6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_o7tkd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_81iov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_slt2r")
+}],
 "loop": 0,
 "name": &"Shoot",
+"speed": 15.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o5qli"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_yjd84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_wexui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ww381")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_7qo25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_rynmh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_7qo25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ww381")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_wexui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_yjd84")
+}],
+"loop": 0,
+"name": &"Damage",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_fykia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_7yuvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_h2nsf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_urfw8")
+}],
+"loop": 1,
+"name": &"Idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_mgl3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_npgxv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_w6xft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_lx1vx")
+}],
+"loop": 0,
+"name": &"Shoot",
+"speed": 15.0
 }]
 
 [node name="Gameplay" type="Node2D" unique_id=1496159078]
@@ -48,21 +176,25 @@ script = ExtResource("1_ct7aa")
 position = Vector2(320, 180)
 texture = ExtResource("1_00tan")
 
-[node name="Enemy" type="Node2D" parent="." unique_id=882511888]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy" unique_id=837296910]
-sprite_frames = SubResource("SpriteFrames_o5qli")
-animation = &"Idle"
-
-[node name="Revolver" type="Node2D" parent="." unique_id=2069090086]
-script = ExtResource("2_l1v76")
-
-[node name="Sprite2D" type="Sprite2D" parent="Revolver" unique_id=674344406]
-
 [node name="Player" type="Node2D" parent="." unique_id=902495391]
+position = Vector2(570, 170)
+scale = Vector2(4, 4)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=361738269]
 sprite_frames = SubResource("SpriteFrames_0wfyh")
-animation = &"Damage"
+animation = &"Shoot"
+
+[node name="Enemy" type="Node2D" parent="." unique_id=882511888]
+position = Vector2(74, 170)
+scale = Vector2(4, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy" unique_id=837296910]
+sprite_frames = SubResource("SpriteFrames_o5qli")
+animation = &"Shoot"
+frame = 3
+frame_progress = 1.0
+
+[node name="Revolver" type="Node2D" parent="." unique_id=2069090086]
+script = ExtResource("2_l1v76")
 
 [node name="GameUI" parent="." unique_id=229378995 instance=ExtResource("3_l1v76")]

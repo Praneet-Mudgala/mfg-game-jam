@@ -28,15 +28,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PlayerLives" type="HBoxContainer" parent="MainUI" unique_id=1667426509]
-custom_minimum_size = Vector2(60, 100)
-custom_maximum_size = Vector2(60, -1)
+custom_minimum_size = Vector2(70, 100)
+custom_maximum_size = Vector2(80, -1)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -115.0
+offset_left = -161.0
 offset_top = 1.0
-offset_right = -55.0
+offset_right = -85.0
 offset_bottom = 101.0
 grow_horizontal = 0
 scale = Vector2(2, 2)
@@ -54,6 +54,12 @@ layout_mode = 2
 texture = ExtResource("2_bt76a")
 
 [node name="Life3" type="TextureRect" parent="MainUI/PlayerLives" unique_id=1216947874]
+custom_minimum_size = Vector2(16, 16)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+texture = ExtResource("2_bt76a")
+
+[node name="Life4" type="TextureRect" parent="MainUI/PlayerLives" unique_id=1814500243]
 custom_minimum_size = Vector2(16, 16)
 custom_maximum_size = Vector2(16, 16)
 layout_mode = 2

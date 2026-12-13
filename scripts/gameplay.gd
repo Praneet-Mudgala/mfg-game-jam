@@ -20,10 +20,15 @@ var waiting_for_shot = false
 @onready var revolver = $Revolver
 @onready var game_ui = $GameUI
 @onready var return_button = $GameUI/MainUI/ReturnButton
+@onready var player_sprite = $Player/AnimatedSprite2D
+@onready var enemy_sprite = $Enemy/AnimatedSprite2D
 
 
 func _ready():
 	randomize()
+	
+	player_sprite.play("Idle")
+	enemy_sprite.play("Idle")
 	
 	GameManager.match_money = 0
 	enemy_money = 0
@@ -91,6 +96,8 @@ func shoot():
 	
 	update_ui()
 	
+	AudioManager.play_gunshot()
+	
 	var result = revolver.fire()
 	
 	if result == -1:
@@ -118,6 +125,8 @@ func shoot():
 
 
 func resolve_shot(result: int, is_player: bool):
+	await play_shoot_animation(is_player)
+	
 	match result:
 		EMPTY:
 			if is_player:
@@ -145,6 +154,7 @@ func resolve_shot(result: int, is_player: bool):
 			else:
 				enemy_lives -= 1
 				game_ui.update_status("BANG! ENEMY LOST A LIFE!")
+			await play_damage_animation(is_player)
 	check_game_over()
 
 
@@ -247,3 +257,19 @@ func lose_game():
 	await get_tree().create_timer(1).timeout
 	
 	get_tree().change_scene_to_file("res://scenes/death_screen.tscn")
+
+
+func play_shoot_animation(is_player: bool):
+	var sprite = player_sprite if is_player else enemy_sprite
+	
+	sprite.play("Shoot")
+	await sprite.animation_finished
+	sprite.play("Idle")
+
+
+func play_damage_animation(is_player: bool):
+	var sprite = player_sprite if is_player else enemy_sprite
+	
+	sprite.play("Damage")
+	await sprite.animation_finished
+	sprite.play("Idle")
