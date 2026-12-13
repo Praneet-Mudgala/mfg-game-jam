@@ -40,7 +40,7 @@ texture = ExtResource("1_bewo0")
 position = Vector2(0, -60)
 sprite_frames = SubResource("SpriteFrames_r41r6")
 animation = &"Idle"
-frame_progress = 0.6162835
+frame_progress = 0.5325641
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1719568505]
 shape = SubResource("RectangleShape2D_8wotf")

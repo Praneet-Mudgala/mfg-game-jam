@@ -4,6 +4,7 @@ extends Node2D
 @onready var shop = $Shop
 @onready var shop_popup = $CasinoHud/ShopPopup
 @onready var back_button = $CasinoHud/ShopPopup/ShopPanel/VBoxContainer/BackButton
+@onready var roulette_table = $RouletteTable
 
 
 func _ready():
@@ -12,6 +13,8 @@ func _ready():
 	
 	shop_popup.hide()
 	player.can_move = true
+	
+	roulette_table.game_requested.connect(enter_game)
 
 
 func open_shop():
@@ -22,3 +25,7 @@ func open_shop():
 func close_shop():
 	shop_popup.hide()
 	player.can_move = true
+
+
+func enter_game():
+	get_tree().change_scene_to_file("res://scenes/gameplay.tscn")
