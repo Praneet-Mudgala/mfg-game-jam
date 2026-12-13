@@ -18,9 +18,19 @@ Shoot button - fires the gun in a round
 
 ## Credits
 Praneet Mudgala - 100% of coding in Godot 4.7.2
+<br>
 Devansh Patel - 50% of the art
+<br>
 Ishan Arun Raj Priya - 50% of the art
-
+<br>
+<br>
+Sounds - 
+<br>
+Background Music - https://pixabay.com/music/old-school-hip-hop-casino-572803/
+<br>
+Gun Cocking Sound - https://pixabay.com/sound-effects/film-special-effects-gun-cocking-sound-270163/
+<br>
+Gun Shooting Sound - https://pixabay.com/sound-effects/film-special-effects-realistic-gun-fire-100696/
 ## Looking at the source code
 If you want to look at the source code or edit it:
 1. Download or clone this repo: https://github.com/Praneet-Mudgala/mfg-game-jam
